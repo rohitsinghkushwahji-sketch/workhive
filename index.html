@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workhive – Find the Right Worker, Faster.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1b33;--bg:#fff;--surface:#f5f6fa;--text:#0f1b33;--muted:#5b6578;--line:#e1e5ee;--amber:#f5a524;--ink-on-amber:#0f1b33;--ok:#1f8a4c;--bad:#c23a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1426;--surface:#13203a;--text:#eef1f7;--muted:#9aa6bd;--line:#26365a}}
+:root[data-theme="dark"]{--bg:#0b1426;--surface:#13203a;--text:#eef1f7;--muted:#9aa6bd;--line:#26365a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800}h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}h3{font-size:1.1rem}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navy);color:#fff;z-index:20}
+header .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:#fff}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a,nav button{color:#fff;text-decoration:none;padding:7px 11px;border-radius:9px;font-size:.92rem;background:none;border:0;cursor:pointer;font-family:inherit}
+nav a:hover,nav button:hover,nav a.on{background:rgba(255,255,255,.14)}
+.btn{display:inline-block;background:var(--amber);color:var(--ink-on-amber);border:0;border-radius:11px;padding:11px 18px;font:700 .95rem "Hanken Grotesk",sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:.85rem}.btn.bad{background:var(--bad);color:#fff}.btn.ok{background:var(--ok);color:#fff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero p{max-width:560px;color:#c5cde0;font-size:1.1rem}
+.hero svg.bg{position:absolute;right:-60px;top:-40px;width:420px;opacity:.12}
+.search{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;background:#fff;padding:8px;border-radius:16px;max-width:720px;margin-top:26px}
+.search input,.search select{border:0;padding:12px;font:inherit;border-radius:10px;background:#f1f3f8;color:#0f1b33;min-width:0}
+@media(max-width:640px){.search{grid-template-columns:1fr}.hero svg.bg{display:none}nav a.hide-sm{display:none}}
+section{padding:46px 0}
+.alt-bg{background:var(--surface)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:9px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font:500 .95rem inherit;font-family:inherit;color:var(--text);text-align:left}
+.chip:hover{border-color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.pro{display:flex;flex-direction:column;gap:6px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--amber);display:grid;place-items:center;font:800 1.1rem "Bricolage Grotesque";flex:none}
+.row{display:flex;gap:12px;align-items:center}
+.badge{font-size:.75rem;padding:2px 8px;border-radius:99px;background:rgba(31,138,76,.15);color:var(--ok);font-weight:700}
+.badge.p{background:rgba(245,165,36,.2);color:#a8690a}.badge.r{background:rgba(194,58,58,.15);color:var(--bad)}.badge.b{background:rgba(80,120,220,.15);color:#3b63c9}
+.muted{color:var(--muted);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.steps .n{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.filters select,.filters input{width:auto}
+.err{color:var(--bad);font-size:.82rem;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(5,10,25,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--bg);border-radius:18px;max-width:560px;width:100%;padding:22px;position:relative}
+.x{position:absolute;right:14px;top:10px;font-size:1.6rem;background:none;border:0;color:var(--text);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.stat b{display:block;font:800 1.8rem "Bricolage Grotesque"}
+footer{background:var(--navy);color:#c5cde0;padding:34px 0;font-size:.92rem}
+footer a{margin-right:16px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;z-index:99;display:none;border:1px solid var(--amber)}
+.stars{color:var(--amber);letter-spacing:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#f5a524"/><polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" fill="#0f1b33"/></svg>Workhive</a>
+<nav>
+<a href="#home" data-t="home">Home</a><a href="#search">Explore Services</a><a href="#home" class="hide-sm" onclick="setTimeout(()=>{const e=document.getElementById('how');e&&e.scrollIntoView()},60)">How It Works</a><a href="#join" class="hide-sm">Become a Service Provider</a><span id="acct" style="display:contents"></span>
+<button id="lang" aria-label="Switch language">हिं</button>
+</nav></div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+<div style="margin-bottom:10px"><a href="#home">About Us</a><a href="#home">Contact</a><a href="#home">Privacy Policy</a><a href="#home">Terms &amp; Conditions</a><a href="#home">FAQs</a></div>
+<div>© 2026 Workhive. Find the Right Worker, Faster.</div>
+</div></footer>
+
+<div class="modal" id="modal"><div class="sheet"><button class="x" aria-label="Close" onclick="closeM()">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CATS=[["Electrician","⚡"],["Plumber","🔧"],["Carpenter","🪚"],["Painter","🎨"],["AC Repair","❄️"],["Mechanic","🛠️"],["Cleaning","🧹"],["Construction Contractor","🏗️"],["Appliance Repair","🔌"],["RO Repair","💧"],["Welding","🔥"],["Mason","🧱"],["Emergency","🚨"]];
+const CITIES=["Jabalpur","Bhopal","Indore","Nagpur"];
+const HI={home:"होम",find:"प्रोफेशनल खोजें",mybook:"मेरी बुकिंग",join:"प्रोफेशनल बनें"};
+const EN={home:"Home",find:"Find pros",mybook:"My bookings",join:"Join as a pro"};
+const day=86400000,now=Date.now();
+const seed={
+pros:[
+{id:1,name:"Ramesh Patel",cat:"Electrician",exp:9,city:"Jabalpur",area:"Napier Town",price:299,rating:4.8,reviews:41,avail:true,verified:true,status:"approved",phone:"9800000001",skills:"Wiring, MCB, inverter fitting",about:"House and shop wiring, fault finding, fan and light fitting.",hours:"8am–8pm",trialStart:now-3*day,subEnd:null,subStatus:"trial"},
+{id:2,name:"Imran Khan",cat:"Plumber",exp:6,city:"Jabalpur",area:"Wright Town",price:249,rating:4.6,reviews:28,avail:true,verified:true,status:"approved",phone:"9800000002",skills:"Leakage, bathroom fitting, motor",about:"Quick leak repair and complete bathroom fittings.",hours:"7am–9pm",trialStart:now-20*day,subEnd:now+10*day,subStatus:"active"},
+{id:3,name:"Sunita Verma",cat:"Cleaning",exp:4,city:"Bhopal",area:"Arera Colony",price:499,rating:4.9,reviews:63,avail:true,verified:true,status:"approved",phone:"9800000003",skills:"Deep cleaning, sofa, kitchen",about:"Home deep cleaning with eco-friendly products.",hours:"9am–6pm",trialStart:now-40*day,subEnd:now+4*day,subStatus:"active"},
+{id:4,name:"Arjun Singh",cat:"AC Repair",exp:11,city:"Indore",area:"Vijay Nagar",price:399,rating:4.7,reviews:52,avail:false,verified:true,status:"approved",phone:"9800000004",skills:"Split AC, gas refill, servicing",about:"All brands AC installation, servicing and repair.",hours:"9am–7pm",trialStart:now-60*day,subEnd:now-5*day,subStatus:"expired"},
+{id:5,name:"Dinesh Yadav",cat:"Carpenter",exp:14,city:"Jabalpur",area:"Adhartal",price:350,rating:4.5,reviews:19,avail:true,verified:false,status:"approved",phone:"9800000005",skills:"Furniture, modular kitchen, doors",about:"Custom furniture and door repair.",hours:"9am–6pm",trialStart:now-5*day,subEnd:null,subStatus:"trial"},
+{id:6,name:"Mohan Lal",cat:"Painter",exp:8,city:"Nagpur",area:"Dharampeth",price:0,rating:4.4,reviews:12,avail:true,verified:true,status:"pending",phone:"9800000006",skills:"Interior, texture, waterproofing",about:"Interior and exterior painting.",hours:"8am–6pm",trialStart:now,subEnd:null,subStatus:"pending"}],
+bookings:[],favs:[],lang:"en"};
+let S;try{S=JSON.parse(localStorage.getItem("wh1"))||seed}catch(e){S=seed}
+function save(){try{localStorage.setItem("wh1",JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>t?new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"—";
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2600)}
+function openM(h){$("#mbody").innerHTML=h;$("#modal").classList.add("open")}
+function closeM(){$("#modal").classList.remove("open")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+$("#lang").onclick=()=>{S.lang=S.lang==="en"?"hi":"en";save();nav()};
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+const live=p=>p.status==="approved"&&p.subStatus!=="expired"&&p.subStatus!=="suspended";
+const pubPros=()=>S.pros.filter(live);
+function proCard(p){return `<div class="card pro"><div class="row"><div class="av">${esc(p.name[0])}</div><div><b>${esc(p.name)}</b> ${p.verified?'<span class="badge">✓ Verified</span>':''}<div class="muted">${esc(p.cat)} · ${esc(p.area)}, ${esc(p.city)}</div></div></div>
+<div><span class="stars">${stars(p.rating)}</span> <span class="muted">${p.rating} (${p.reviews}) · ${p.exp} yrs</span></div>
+<div class="muted">${p.price?"From ₹"+p.price:"Price on request"} · ${p.avail?"🟢 Available":"⚪ Busy"}</div>
+<div class="row" style="margin-top:6px"><button class="btn sm" onclick="viewPro(${p.id})">View &amp; book</button><button class="btn alt sm" onclick="fav(${p.id})" aria-label="Save">${S.favs.includes(p.id)?"♥":"♡"}</button></div></div>`}
+function fav(id){const i=S.favs.indexOf(id);i<0?S.favs.push(id):S.favs.splice(i,1);save();toast(i<0?"Saved to favourites":"Removed from favourites");nav()}
+
+/* ---------- views ---------- */
+function home(){
+const L=S.lang==="hi";
+return `<div class="hero"><svg class="bg" viewBox="0 0 32 32"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#f5a524"/></svg><div class="wrap">
+<h1>${L?"अपने पास भरोसेमंद प्रोफेशनल खोजें।":"Find Trusted Professionals Near You."}</h1>
+<p>Workhive connects you with verified local electricians, plumbers, carpenters and more. Compare, call or book in minutes. Free for customers.</p>
+<form class="search" onsubmit="event.preventDefault();goSearch($('#hq').value,$('#hc').value)"><input id="hq" list="svc" placeholder="Service, e.g. plumber" aria-label="Service"><datalist id="svc">${CATS.map(c=>`<option>${c[0]}`).join("")}</datalist><select id="hc" aria-label="City"><option value="">All cities</option>${CITIES.map(c=>`<option>${c}`).join("")}</select><button class="btn">Search</button></form></div></div>
+<section><div class="wrap"><h2>Popular services</h2><div class="chips">${CATS.map(c=>`<button class="chip" onclick="goSearch('${c[0]}','')"><span>${c[1]}</span>${c[0]}</button>`).join("")}</div></div></section>
+<section class="alt-bg"><div class="wrap"><h2>Featured professionals</h2><div class="grid">${pubPros().filter(p=>p.verified).sort((a,b)=>b.rating-a.rating).slice(0,4).map(proCard).join("")}</div></div></section>
+<section id="how"><div class="wrap"><h2>How Workhive works</h2><div class="steps">
+<div><div class="n">1</div><b>Search</b><p class="muted">Pick a service and your city.</p></div>
+<div><div class="n">2</div><b>Compare</b><p class="muted">See ratings, experience and price.</p></div>
+<div><div class="n">3</div><b>Book</b><p class="muted">Send a request with your time and address.</p></div>
+<div><div class="n">4</div><b>Review</b><p class="muted">Rate the work once it is done.</p></div></div></div></section>
+<section class="alt-bg"><div class="wrap"><h2>Why choose Workhive</h2><div class="grid">
+<div class="card"><h3>Admin-approved profiles</h3><p class="muted">Every professional is reviewed before going public.</p></div>
+<div class="card"><h3>Reviews from real jobs</h3><p class="muted">Only completed bookings can leave a review.</p></div>
+<div class="card"><h3>Call or WhatsApp directly</h3><p class="muted">No middlemen, no customer fees.</p></div></div></div></section>
+<section><div class="wrap"><div class="card" style="background:var(--navy);color:#fff"><h2>Are you a professional?</h2><p style="color:#c5cde0">Get customers near you. 7 days free, then ₹199 a month.</p><a class="btn" href="#join">Join as a professional</a></div></div></section>
+<section class="alt-bg"><div class="wrap"><h2>What customers say</h2><div class="grid">
+<div class="card"><p>“Plumber reached in 40 minutes and fixed the leak for a fair price.”</p><div class="muted">Anita, Jabalpur</div></div>
+<div class="card"><p>“The deep cleaning team was punctual and thorough.”</p><div class="muted">Rahul, Bhopal</div></div>
+<div class="card"><p>“Booked an AC service for Sunday morning. Simple.”</p><div class="muted">Pooja, Indore</div></div></div></div></section>`}
+
+let F={q:"",city:"",rating:0,exp:0,avail:false,price:0};
+function goSearch(q,c){F={q:q||"",city:c||"",rating:0,exp:0,avail:false,price:0};location.hash="#search";nav()}
+function search(){
+const r=pubPros().filter(p=>(!F.q||(p.cat+" "+p.skills+" "+p.name).toLowerCase().includes(F.q.toLowerCase()))&&(!F.city||p.city===F.city)&&p.rating>=F.rating&&p.exp>=F.exp&&(!F.avail||p.avail)&&(!F.price||(p.price&&p.price<=F.price)));
+return `<section><div class="wrap"><h2>Find professionals</h2>
+<div class="filters"><input placeholder="Service or skill" value="${esc(F.q)}" oninput="F.q=this.value;upd()" aria-label="Service"><select onchange="F.city=this.value;upd()" aria-label="City"><option value="">All cities</option>${CITIES.map(c=>`<option ${F.city===c?"selected":""}>${c}`).join("")}</select>
+<select onchange="F.rating=+this.value;upd()" aria-label="Rating"><option value="0">Any rating</option><option value="4.5" ${F.rating==4.5?"selected":""}>4.5+</option><option value="4" ${F.rating==4?"selected":""}>4.0+</option></select>
+<select onchange="F.exp=+this.value;upd()" aria-label="Experience"><option value="0">Any experience</option><option value="5" ${F.exp==5?"selected":""}>5+ yrs</option><option value="10" ${F.exp==10?"selected":""}>10+ yrs</option></select>
+<select onchange="F.price=+this.value;upd()" aria-label="Price"><option value="0">Any price</option><option value="300" ${F.price==300?"selected":""}>Up to ₹300</option><option value="500" ${F.price==500?"selected":""}>Up to ₹500</option></select>
+<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" style="width:auto" ${F.avail?"checked":""} onchange="F.avail=this.checked;upd()"> Available now</label></div>
+<div id="res" class="grid">${r.length?r.map(proCard).join(""):'<p class="muted">No professionals match. Try removing a filter.</p>'}</div></div></section>`}
+function upd(){const y=window.scrollY;const a=document.activeElement;nav(true);window.scrollTo(0,y)}
+
+function viewPro(id){
+const p=S.pros.find(x=>x.id===id);
+openM(`<div class="row"><div class="av">${esc(p.name[0])}</div><div><h3 style="margin:0">${esc(p.name)} ${p.verified?'<span class="badge">✓ Verified</span>':''}</h3><div class="muted">${esc(p.cat)} · ${esc(p.area)}, ${esc(p.city)}</div></div></div>
+<p>${esc(p.about)}</p><p class="muted">Skills: ${esc(p.skills)}<br>Experience: ${p.exp} years · Hours: ${esc(p.hours)}<br>Rating: <span class="stars">${stars(p.rating)}</span> ${p.rating} (${p.reviews} reviews)<br>${p.price?"Starting at ₹"+p.price:"Price on request"} · ${p.avail?"Available":"Currently busy"}</p>
+<div class="row"><a class="btn sm" href="tel:+91${p.phone}">Call</a><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/91${p.phone}">WhatsApp</a></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Request a booking</h3>
+<form onsubmit="book(event,${p.id})" novalidate><label>Your name</label><input name="cn"><div class="err" data-e="cn"></div>
+<label>Mobile number</label><input name="cp" inputmode="numeric" maxlength="10"><div class="err" data-e="cp"></div>
+<label>Service address</label><textarea name="ad" rows="2"></textarea><div class="err" data-e="ad"></div>
+<div class="two"><div><label>Date</label><input type="date" name="dt" min="${new Date().toISOString().slice(0,10)}"><div class="err" data-e="dt"></div></div><div><label>Time</label><input type="time" name="tm"><div class="err" data-e="tm"></div></div></div>
+<label>What needs doing?</label><input name="nt"><br><button class="btn" style="margin-top:14px">Send request</button></form>`)}
+function validate(f,rules){let ok=true;f.querySelectorAll(".err").forEach(e=>e.textContent="");for(const[k,fn]of Object.entries(rules)){const m=fn(f.elements[k].value.trim());if(m){ok=false;const e=f.querySelector(`[data-e=${k}]`);if(e)e.textContent=m}}return ok}
+const req=m=>v=>v?"":m,phone=v=>/^[6-9]\d{9}$/.test(v)?"":"Enter a valid 10-digit mobile number";
+function book(e,id){e.preventDefault();const f=e.target;
+if(!validate(f,{cn:req("Enter your name"),cp:phone,ad:req("Enter the service address"),dt:req("Pick a date"),tm:req("Pick a time")}))return;
+S.bookings.push({id:Date.now(),pro:id,cn:f.cn.value.trim(),cp:f.cp.value,ad:f.ad.value.trim(),dt:f.dt.value,tm:f.tm.value,nt:f.nt.value.trim(),st:"Pending",rev:null,created:Date.now()});
+save();closeM();toast("Request sent. Track it under My bookings.");location.hash="#bookings";nav()}
+
+function bookings(){
+const bs=S.bookings.slice().reverse();
+return `<section><div class="wrap"><h2>My bookings</h2>${bs.length?`<div class="grid">${bs.map(b=>{const p=S.pros.find(x=>x.id===b.pro);return `<div class="card"><b>${esc(p.name)}</b> <span class="badge ${b.st==="Pending"?"p":b.st==="Cancelled"?"r":b.st==="Accepted"?"b":""}">${b.st}</span><div class="muted">${esc(p.cat)} · ${esc(b.dt)} at ${esc(b.tm)}<br>${esc(b.ad)}</div>
+<div class="row" style="margin-top:8px">${b.st==="Pending"||b.st==="Accepted"?`<button class="btn alt sm" onclick="setB(${b.id},'Cancelled')">Cancel request</button>`:""}${b.st==="Completed"&&!b.rev?`<button class="btn sm" onclick="rate(${b.id})">Leave a review</button>`:""}${b.rev?`<span class="stars">${stars(b.rev.s)}</span> <span class="muted">${esc(b.rev.t)}</span>`:""}</div></div>`}).join("")}</div>`:'<p class="muted">No bookings yet. <a href="#search">Find a professional</a> to send your first request.</p>'}
+${S.favs.length?`<h2 style="margin-top:36px">Saved professionals</h2><div class="grid">${S.favs.map(i=>S.pros.find(p=>p.id===i)).filter(Boolean).map(proCard).join("")}</div>`:""}</div></section>`}
+function setB(id,st){S.bookings.find(b=>b.id===id).st=st;save();toast("Booking "+st.toLowerCase());nav()}
+function rate(id){openM(`<h3>Rate this service</h3><form onsubmit="saveRev(event,${id})"><label>Stars</label><select name="s"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Your review</label><textarea name="t" rows="3"></textarea><div class="err" data-e="t"></div><br><button class="btn">Submit review</button></form>`)}
+function saveRev(e,id){e.preventDefault();const f=e.target;if(!validate(f,{t:req("Write a short review")}))return;const b=S.bookings.find(x=>x.id===id);b.rev={s:+f.s.value,t:f.t.value.trim()};const p=S.pros.find(x=>x.id===b.pro);p.rating=+((p.rating*p.reviews+b.rev.s)/(p.reviews+1)).toFixed(1);p.reviews++;save();closeM();toast("Thanks for your review");nav()}
+
+function join(){
+return `<section><div class="wrap" style="max-width:640px"><h2>Join as a professional</h2><p class="muted">7 days free, then ₹199 a month. Your profile goes live after admin approval.</p>
+<form onsubmit="reg(event)" novalidate class="card"><label>Full name</label><input name="n"><div class="err" data-e="n"></div>
+<div class="two"><div><label>Mobile number</label><input name="p" inputmode="numeric" maxlength="10"><div class="err" data-e="p"></div></div><div><label>WhatsApp number</label><input name="w" inputmode="numeric" maxlength="10"><div class="err" data-e="w"></div></div></div>
+<label>Email (optional)</label><input name="em" type="email">
+<div class="two"><div><label>Profession</label><select name="c">${CATS.map(c=>`<option>${c[0]}`).join("")}</select></div><div><label>Experience (years)</label><input name="x" type="number" min="0" max="60"><div class="err" data-e="x"></div></div></div>
+<div class="two"><div><label>City</label><select name="ct">${CITIES.map(c=>`<option>${c}`).join("")}</select></div><div><label>Local area</label><input name="a"><div class="err" data-e="a"></div></div></div>
+<label>Service description</label><textarea name="d" rows="3"></textarea><div class="err" data-e="d"></div>
+<label>Skills (comma separated)</label><input name="s"><div class="err" data-e="s"></div>
+<div class="two"><div><label>Starting price ₹ (optional)</label><input name="pr" type="number" min="0"></div><div><label>Working hours</label><input name="h" placeholder="9am–6pm"><div class="err" data-e="h"></div></div></div>
+<p class="muted">Profile photo, portfolio images and ID documents are uploaded after sign-up once file storage is connected. Documents are never shown publicly.</p>
+<button class="btn">Submit for approval</button></form></div></section>`}
+function reg(e){e.preventDefault();const f=e.target;
+if(!validate(f,{n:req("Enter your full name"),p:phone,w:phone,x:req("Enter years of experience"),a:req("Enter your local area"),d:req("Describe your service"),s:req("List at least one skill"),h:req("Enter working hours")}))return;
+const id=Date.now();S.pros.push({id,name:f.n.value.trim(),cat:f.c.value,exp:+f.x.value,city:f.ct.value,area:f.a.value.trim(),price:+f.pr.value||0,rating:0,reviews:0,avail:true,verified:false,status:"pending",phone:f.w.value,skills:f.s.value.trim(),about:f.d.value.trim(),hours:f.h.value.trim(),trialStart:Date.now(),subEnd:null,subStatus:"pending"});
+S.me=id;save();toast("Submitted. We will review your profile.");location.hash="#dash";nav()}
+
+function dash(){
+const p=S.pros.find(x=>x.id===(S.me||1));
+const mine=S.bookings.filter(b=>b.pro===p.id).reverse();
+const trialEnd=p.trialStart+7*day;
+const sub={trial:"Free trial",active:"Active",expired:"Expired",pending:"Pending approval",suspended:"Suspended"}[p.subStatus];
+const fields=[p.about,p.skills,p.hours,p.price,p.phone,p.verified];const pct=Math.round(fields.filter(Boolean).length/fields.length*100);
+return `<section><div class="wrap"><h2>Professional dashboard</h2>
+<p class="muted">Signed in as <b>${esc(p.name)}</b> (demo). Profile: <span class="badge ${p.status==="approved"?"":"p"}">${p.status==="approved"?"Visible to customers":"Not public yet"}</span> · Completeness ${pct}%</p>
+<div class="stats"><div class="card stat"><b>${mine.length}</b><span class="muted">Requests</span></div><div class="card stat"><b>${mine.filter(b=>b.st==="Completed").length}</b><span class="muted">Completed</span></div><div class="card stat"><b>${p.rating||"–"}</b><span class="muted">Rating (${p.reviews})</span></div></div>
+<div class="card" style="margin-bottom:20px"><h3>Subscription: ${sub}</h3><p class="muted">Trial started ${fmt(p.trialStart)} · Trial ends ${fmt(trialEnd)}<br>Subscription ends ${fmt(p.subEnd)}</p>
+${p.subStatus==="expired"?'<p class="err">Your profile is hidden from search until you renew.</p>':""}
+<button class="btn" onclick="renew()">Renew for ₹199 a month</button></div>
+<div class="card" style="margin-bottom:20px"><h3>Availability</h3><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" ${p.avail?"checked":""} onchange="S.pros.find(x=>x.id===${p.id}).avail=this.checked;save();toast('Availability updated')"> I am available for new work</label></div>
+<h3>Service requests</h3>${mine.length?`<div class="scroll"><table><tr><th>Customer</th><th>When</th><th>Address</th><th>Status</th><th></th></tr>${mine.map(b=>`<tr><td>${esc(b.cn)}${b.st==="Accepted"||b.st==="Completed"?`<div class="muted">${esc(b.cp)}</div>`:""}</td><td>${esc(b.dt)} ${esc(b.tm)}</td><td>${esc(b.ad)}</td><td>${b.st}</td><td>${b.st==="Pending"?`<button class="btn ok sm" onclick="setB(${b.id},'Accepted')">Accept</button> <button class="btn bad sm" onclick="setB(${b.id},'Rejected')">Reject</button>`:b.st==="Accepted"?`<button class="btn sm" onclick="setB(${b.id},'In Progress')">Start job</button>`:b.st==="In Progress"?`<button class="btn sm" onclick="setB(${b.id},'Completed')">Mark completed</button>`:""}</td></tr>`).join("")}</table></div>`:'<p class="muted">No requests yet. Send one from the Find pros page to see the flow.</p>'}
+</div></section>`}
+function renew(){openM(`<h3>Renew subscription</h3><p>Online payment needs a connected payment gateway (UPI or card). Until it is set up, renewals are confirmed by the Workhive admin after a verified transaction. Payment is never marked paid from this page.</p><button class="btn" onclick="closeM()">Got it</button>`)}
+
+function admin(){
+const P=S.pros;
+return `<section><div class="wrap"><h2>Admin dashboard</h2><p class="muted">Prototype view. In production this sits behind a separate admin login.</p>
+<div class="stats"><div class="card stat"><b>${P.length}</b><span class="muted">Professionals</span></div><div class="card stat"><b>${P.filter(p=>p.subStatus==="active").length}</b><span class="muted">Active subs</span></div><div class="card stat"><b>${P.filter(p=>p.subStatus==="trial").length}</b><span class="muted">Trial</span></div><div class="card stat"><b>${P.filter(p=>p.subStatus==="expired").length}</b><span class="muted">Expired</span></div><div class="card stat"><b>${P.filter(p=>p.status==="pending").length}</b><span class="muted">Pending approval</span></div><div class="card stat"><b>${S.bookings.length}</b><span class="muted">Requests</span></div></div>
+<div class="scroll"><table><tr><th>Name</th><th>Service</th><th>City</th><th>Profile</th><th>Subscription</th><th>Actions</th></tr>${P.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${esc(p.city)}</td><td>${p.status}</td><td>${p.subStatus}<div class="muted">ends ${fmt(p.subEnd)}</div></td><td>
+${p.status==="pending"?`<button class="btn ok sm" onclick="adm(${p.id},'approve')">Approve</button> <button class="btn bad sm" onclick="adm(${p.id},'reject')">Reject</button>`:""}
+<button class="btn alt sm" onclick="adm(${p.id},'activate')">Activate 30d</button>
+<button class="btn alt sm" onclick="adm(${p.id},'extend')">Extend 30d</button>
+<button class="btn alt sm" onclick="adm(${p.id},'suspend')">Suspend</button>
+<button class="btn alt sm" onclick="adm(${p.id},'verify')">${p.verified?"Unverify":"Verify"}</button></td></tr>`).join("")}</table></div></div></section>`}
+function adm(id,a){const p=S.pros.find(x=>x.id===id);
+if(a==="approve"){p.status="approved";p.subStatus="trial";p.trialStart=Date.now()}
+if(a==="reject"){p.status="rejected";p.subStatus="suspended"}
+if(a==="activate"){p.subStatus="active";p.subEnd=Date.now()+30*day}
+if(a==="extend"){p.subEnd=Math.max(p.subEnd||Date.now(),Date.now())+30*day;if(p.subStatus!=="suspended")p.subStatus="active"}
+if(a==="suspend")p.subStatus="suspended";
+if(a==="verify")p.verified=!p.verified;
+save();toast("Done");nav()}
+
+S.users=S.users||[];S.pay=S.pay||[];let ROLE="customer",tries=0;
+async function hp(pw,salt){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const me=()=>S.users.find(u=>u.id===S.user);
+const gate=r=>`<section><div class="wrap"><h2>Please log in</h2><p class="muted">This page is for ${r} accounts. <a href="#login">Log in</a> or <a href="#register">create an account</a>.</p></div></section>`;
+function acct(){const u=me();$("#acct").innerHTML=u?`<a href="${u.role==="customer"?"#bookings":"#dash"}">Dashboard</a><button onclick="logout()">Log out</button>`:'<a href="#login">Login</a><a href="#register">Register</a>'}
+function logout(){S.user=null;save();toast("Logged out");location.hash="#home";nav()}
+function login(){return `<section><div class="wrap" style="max-width:440px"><h2>Log in</h2><form class="card" onsubmit="doLogin(event)" novalidate><label>Mobile number or email</label><input name="i"><div class="err" data-e="i"></div><label>Password</label><input name="pw" type="password"><div class="err" data-e="pw"></div><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" style="width:auto" checked> Remember me</label><button class="btn" style="margin-top:12px">Log in</button><p class="muted">Forgot password? Reset by OTP arrives with the backend. New here? <a href="#register">Register</a></p></form></div></section>`}
+async function doLogin(e){e.preventDefault();const f=e.target;if(!validate(f,{i:req("Enter mobile or email"),pw:req("Enter your password")}))return;
+if(tries>=5){toast("Too many attempts. Reload and try again later.");return}
+const i=f.i.value.trim().toLowerCase(),u=S.users.find(x=>x.phone===i||(x.email&&x.email.toLowerCase()===i));
+if(!u||await hp(f.pw.value,u.salt)!==u.hash){tries++;f.querySelector('[data-e=pw]').textContent="Mobile/email or password is wrong";return}
+S.user=u.id;save();location.hash=u.role==="customer"?"#bookings":"#dash";nav()}
+function register(){return `<section><div class="wrap" style="max-width:520px"><h2>Create your account</h2><div class="row" style="margin-bottom:10px"><button class="btn sm ${ROLE==="customer"?"":"alt"}" onclick="ROLE='customer';nav(1)">Customer</button><button class="btn sm ${ROLE==="serviceman"?"":"alt"}" onclick="ROLE='serviceman';nav(1)">Serviceman</button></div>
+<form class="card" onsubmit="doReg(event)" novalidate><label>Full name</label><input name="n"><div class="err" data-e="n"></div><label>Mobile number</label><input name="p" inputmode="numeric" maxlength="10"><div class="err" data-e="p"></div><label>Email ${ROLE==="customer"?"(optional)":""}</label><input name="em" type="email"><div class="err" data-e="em"></div>
+<div class="two"><div><label>Password</label><input name="pw" type="password"><div class="err" data-e="pw"></div></div><div><label>Confirm password</label><input name="pc" type="password"><div class="err" data-e="pc"></div></div></div>
+<label>City</label><select name="ct">${CITIES.map(c=>`<option>${c}`).join("")}</select><label>Address</label><input name="a"><div class="err" data-e="a"></div><button class="btn" style="margin-top:14px">Register as ${ROLE}</button></form><p class="muted">Already registered? <a href="#login">Log in</a></p></div></section>`}
+async function doReg(e){e.preventDefault();const f=e.target;
+if(!validate(f,{n:req("Enter your full name"),p:phone,em:v=>ROLE==="serviceman"&&!/^\S+@\S+\.\S+$/.test(v)?"Enter a valid email":"",pw:v=>v.length<8?"Use at least 8 characters":"",pc:v=>v!==f.pw.value?"Passwords do not match":"",a:req("Enter your address")}))return;
+if(S.users.some(u=>u.phone===f.p.value)){f.querySelector('[data-e=p]').textContent="This number is already registered";return}
+const salt=crypto.getRandomValues(new Uint32Array(4)).join("-"),id=Date.now();
+S.users.push({id,name:f.n.value.trim(),phone:f.p.value,email:f.em.value.trim(),city:f.ct.value,address:f.a.value.trim(),role:ROLE,salt,hash:await hp(f.pw.value,salt)});
+S.user=id;save();toast("Account created");location.hash=ROLE==="customer"?"#search":"#join";nav()}
+const _j=join;join=function(){const u=me();if(!u||u.role!=="serviceman")return gate("serviceman");if(u.proId)return `<section><div class="wrap"><h2>Profile submitted</h2><p class="muted">Your profile is waiting for admin approval. <a href="#dash">Open your dashboard</a></p></div></section>`;return _j()};
+const _r=reg;reg=function(e){const b=S.me;_r(e);if(S.me!==b){me().proId=S.me;save();nav()}};
+const _d=dash;dash=function(){const u=me();if(!u||u.role!=="serviceman")return gate("serviceman");if(!u.proId)return `<section><div class="wrap"><h2>Finish your profile</h2><p class="muted"><a href="#join">Add your service details</a> to submit for approval.</p></div></section>`;S.me=u.proId;return _d()};
+const _b=bookings;bookings=function(){const u=me();if(!u||u.role!=="customer")return gate("customer");const all=S.bookings;S.bookings=all.filter(b=>b.uid===u.id);const h=_b();S.bookings=all;return h};
+const _bk=book;book=function(e,id){const u=me();if(!u||u.role!=="customer"){e.preventDefault();closeM();toast("Log in as a customer to book");location.hash="#login";return}const n=S.bookings.length;_bk(e,id);if(S.bookings.length>n){S.bookings[S.bookings.length-1].uid=u.id;save();nav()}};
+function renew(){const u=me(),p=u&&S.pros.find(x=>x.id===u.proId);const hist=S.pay.filter(x=>p&&x.pro===p.id);
+openM(`<h3>Renew subscription: ₹199</h3><p>Pay ₹199 by UPI to:</p><div class="row"><b style="font-size:1.2rem">7697669949@upi</b><button class="btn alt sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('7697669949@upi');toast('UPI ID copied')">Copy UPI ID</button></div><p class="muted">After paying, enter the reference number from your UPI app. Your plan is activated only after the payment is verified. Entering a reference does not activate it.</p><form onsubmit="payRef(event)" novalidate><label>Payment reference number</label><input name="r"><div class="err" data-e="r"></div><button class="btn" style="margin-top:12px">Submit for verification</button></form>${hist.length?`<h3 style="margin-top:16px">Payment history</h3>${hist.map(x=>`<div class="muted">${fmt(x.at)} · ₹${x.amt} · ${esc(x.ref)} · ${x.status}</div>`).join("")}`:""}`)}
+function payRef(e){e.preventDefault();const f=e.target,u=me(),p=u&&S.pros.find(x=>x.id===u.proId);if(!p){toast("Complete your profile first");return}
+if(!validate(f,{r:v=>/^[A-Za-z0-9]{8,24}$/.test(v)?"":"Enter the 8 to 24 character reference from your UPI app"}))return;
+S.pay.push({pro:p.id,ref:f.r.value.trim(),amt:199,at:Date.now(),status:"Pending verification"});save();closeM();toast("Submitted. We will verify your payment.")}
+function nav(keep){
+const h=(location.hash||"#home").slice(1);
+const v={home,search,bookings,join,dash,login,register}[h]||home;
+app.innerHTML=v();acct();
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+const T=S.lang==="hi"?HI:EN;document.querySelectorAll("[data-t]").forEach(a=>a.textContent=T[a.dataset.t]);
+$("#lang").textContent=S.lang==="hi"?"EN":"हिं";
+document.documentElement.lang=S.lang;
+if(!keep)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>nav());
+nav();
+</script>
+</body>
+</html>
