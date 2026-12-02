@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workhive – Find Trusted Local Professionals in Madhya Pradesh</title>
+<meta name="description" content="Workhive connects customers with local electricians, plumbers, carpenters and more. Now live in Gwalior, Madhya Pradesh.">
+<meta property="og:title" content="Workhive – Find the Right Worker, Faster."><meta property="og:description" content="Local professionals in Gwalior, Madhya Pradesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1b33;--bg:#fff;--surface:#f5f6fa;--text:#0f1b33;--muted:#5b6578;--line:#e1e5ee;--amber:#f5a524;--ink-on-amber:#0f1b33;--ok:#1f8a4c;--bad:#c23a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1426;--surface:#13203a;--text:#eef1f7;--muted:#9aa6bd;--line:#26365a}}
+:root[data-theme="dark"]{--bg:#0b1426;--surface:#13203a;--text:#eef1f7;--muted:#9aa6bd;--line:#26365a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800}h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}h3{font-size:1.1rem}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navy);color:#fff;z-index:20}
+header .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:#fff}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a,nav button{color:#fff;text-decoration:none;padding:7px 11px;border-radius:9px;font-size:.92rem;background:none;border:0;cursor:pointer;font-family:inherit}
+nav a:hover,nav button:hover,nav a.on{background:rgba(255,255,255,.14)}
+.btn{display:inline-block;background:var(--amber);color:var(--ink-on-amber);border:0;border-radius:11px;padding:11px 18px;font:700 .95rem "Hanken Grotesk",sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:.85rem}.btn.bad{background:var(--bad);color:#fff}.btn.ok{background:var(--ok);color:#fff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero p{max-width:560px;color:#c5cde0;font-size:1.1rem}
+.hero svg.bg{position:absolute;right:-60px;top:-40px;width:420px;opacity:.12}
+.search{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;background:#fff;padding:8px;border-radius:16px;max-width:720px;margin-top:26px}
+.search input,.search select{border:0;padding:12px;font:inherit;border-radius:10px;background:#f1f3f8;color:#0f1b33;min-width:0}
+@media(max-width:640px){.search{grid-template-columns:1fr}.hero svg.bg{display:none}nav a.hide-sm{display:none}}
+section{padding:46px 0}
+.alt-bg{background:var(--surface)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:9px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font:500 .95rem inherit;font-family:inherit;color:var(--text);text-align:left}
+.chip:hover{border-color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.pro{display:flex;flex-direction:column;gap:6px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--amber);display:grid;place-items:center;font:800 1.1rem "Bricolage Grotesque";flex:none}
+.row{display:flex;gap:12px;align-items:center}
+.badge{font-size:.75rem;padding:2px 8px;border-radius:99px;background:rgba(31,138,76,.15);color:var(--ok);font-weight:700}
+.badge.p{background:rgba(245,165,36,.2);color:#a8690a}.badge.r{background:rgba(194,58,58,.15);color:var(--bad)}.badge.b{background:rgba(80,120,220,.15);color:#3b63c9}
+.muted{color:var(--muted);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.steps .n{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.filters select,.filters input{width:auto}
+.err{color:var(--bad);font-size:.82rem;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(5,10,25,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--bg);border-radius:18px;max-width:560px;width:100%;padding:22px;position:relative}
+.x{position:absolute;right:14px;top:10px;font-size:1.6rem;background:none;border:0;color:var(--text);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.stat b{display:block;font:800 1.8rem "Bricolage Grotesque"}
+footer{background:var(--navy);color:#c5cde0;padding:34px 0;font-size:.92rem}
+footer a{margin-right:16px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;z-index:99;display:none;border:1px solid var(--amber)}
+.stars{color:var(--amber);letter-spacing:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Workhive","description":"Find trusted local professionals in Madhya Pradesh","areaServed":"Gwalior, Madhya Pradesh"}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#f5a524"/><polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" fill="#0f1b33"/></svg>Workhive</a>
+<nav>
+<a href="#home" data-t="home">Home</a><a href="#search">Explore Services</a><a href="#home" class="hide-sm" onclick="setTimeout(()=>{const e=document.getElementById('how');e&&e.scrollIntoView()},60)">How It Works</a><a href="#join" class="hide-sm">Become a Service Provider</a><span id="acct" style="display:contents"></span>
+<button id="lang" aria-label="Switch language">हिं</button>
+</nav></div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+<div style="margin-bottom:10px"><a href="#about">About Us</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a><a href="#faq">FAQs</a><a href="#policy">Subscription &amp; Payment Policy</a><a href="#support">Support</a></div>
+<div>© 2026 Workhive. Find the Right Worker, Faster.</div>
+</div></footer>
+
+<div class="modal" id="modal"><div class="sheet"><button class="x" aria-label="Close" onclick="closeM()">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CATS=[["Electrician","⚡"],["Plumber","🔧"],["Carpenter","🪚"],["Painter","🎨"],["AC Repair","❄️"],["Appliance Repair","🔌"],["RO Repair","💧"],["Washing Machine Repair","🧺"],["Refrigerator Repair","🧊"],["CCTV Installation","📹"],["Computer Repair","💻"],["Home Cleaning","🧹"],["Pest Control","🐜"],["Home Maintenance","🏠"],["Bike Mechanic","🏍️"],["Car Mechanic","🚗"],["Vehicle Electrician","🔋"],["Tyre Repair","🛞"],["Mason","🧱"],["Tiles Installer","◻️"],["Construction Contractor","🏗️"],["Interior Designer","🛋️"],["Welding","🔥"],["Furniture Repair","🪑"],["Packers and Movers","📦"],["Gardening","🌿"],["Water Tank Cleaning","🚰"],["Local Repair Services","🛠️"],["Other Professionals","👷"]];
+// City launch config: change a status here to open a city (Active / Coming Soon / Inactive).
+const CFG={state:"Madhya Pradesh",cities:{Gwalior:"Active",Indore:"Coming Soon",Bhopal:"Coming Soon",Jabalpur:"Coming Soon",Ujjain:"Coming Soon",Sagar:"Coming Soon",Morena:"Coming Soon",Bhind:"Coming Soon",Shivpuri:"Coming Soon"}};
+const CITIES=Object.keys(CFG.cities),ACTIVE=CITIES.filter(c=>CFG.cities[c]==="Active");
+const HI={home:"होम",find:"प्रोफेशनल खोजें",mybook:"मेरी बुकिंग",join:"प्रोफेशनल बनें"};
+const EN={home:"Home",find:"Find pros",mybook:"My bookings",join:"Join as a pro"};
+const day=86400000,now=Date.now();
+const seed={
+pros:[],
+bookings:[],favs:[],lang:"en"};
+let S;try{S=JSON.parse(localStorage.getItem("wh2"))||seed}catch(e){S=seed}
+function save(){try{localStorage.setItem("wh2",JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>t?new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"—";
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2600)}
+function openM(h){$("#mbody").innerHTML=h;$("#modal").classList.add("open")}
+function closeM(){$("#modal").classList.remove("open")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+$("#lang").onclick=()=>{S.lang=S.lang==="en"?"hi":"en";save();nav()};
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+const live=p=>p.status==="approved"&&p.subStatus!=="expired"&&p.subStatus!=="suspended";
+const pubPros=()=>S.pros.filter(live);
+function proCard(p){return `<div class="card pro"><div class="row"><div class="av">${esc(p.name[0])}</div><div><b>${esc(p.name)}</b> ${p.verified?'<span class="badge">✓ Verified</span>':''}<div class="muted">${esc(p.cat)} · ${esc(p.area)}, ${esc(p.city)}</div></div></div>
+<div><span class="stars">${stars(p.rating)}</span> <span class="muted">${p.rating} (${p.reviews}) · ${p.exp} yrs</span></div>
+<div class="muted">${p.price?"From ₹"+p.price:"Price on request"} · ${p.avail?"🟢 Available":"⚪ Busy"}</div>
+<div class="row" style="margin-top:6px"><button class="btn sm" onclick="viewPro(${p.id})">View &amp; book</button><button class="btn alt sm" onclick="fav(${p.id})" aria-label="Save">${S.favs.includes(p.id)?"♥":"♡"}</button></div></div>`}
+function fav(id){const i=S.favs.indexOf(id);i<0?S.favs.push(id):S.favs.splice(i,1);save();toast(i<0?"Saved to favourites":"Removed from favourites");nav()}
+
+/* ---------- views ---------- */
+function home(){
+const L=S.lang==="hi";
+return `<div class="hero"><svg class="bg" viewBox="0 0 32 32"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#f5a524"/></svg><div class="wrap">
+<h1>${L?"अपने पास भरोसेमंद प्रोफेशनल खोजें।":"Find Trusted Professionals Near You."}</h1>
+<p>Workhive connects you with verified local electricians, plumbers, carpenters and more. Compare, call or book in minutes. Free for customers.</p>
+<form class="search" onsubmit="event.preventDefault();goSearch($('#hq').value,$('#hc').value)"><input id="hq" list="svc" placeholder="Service, e.g. plumber" aria-label="Service"><datalist id="svc">${CATS.map(c=>`<option>${c[0]}`).join("")}</datalist><select id="hc" aria-label="City">${CITIES.map(c=>`<option value="${c}">${c}${CFG.cities[c]==="Active"?"":" (coming soon)"}`).join("")}</select><button class="btn">Search</button></form></div></div>
+<section><div class="wrap"><h2>Popular services</h2><div class="chips">${CATS.map(c=>`<button class="chip" onclick="goSearch('${c[0]}','')"><span>${c[1]}</span>${c[0]}</button>`).join("")}</div></div></section>
+<section class="alt-bg"><div class="wrap"><h2>Featured professionals</h2><div class="grid">${(()=>{const f=pubPros().filter(p=>p.verified).sort((a,b)=>b.rating-a.rating).slice(0,4);return f.length?f.map(proCard).join(""):'<p class="muted">No verified professionals yet. <a href="#join">Join as the first one</a>.</p>'})()}</div></div></section>
+<section id="how"><div class="wrap"><h2>How Workhive works</h2><div class="steps">
+<div><div class="n">1</div><b>Search</b><p class="muted">Pick a service and your city.</p></div>
+<div><div class="n">2</div><b>Compare</b><p class="muted">See ratings, experience and price.</p></div>
+<div><div class="n">3</div><b>Book</b><p class="muted">Send a request with your time and address.</p></div>
+<div><div class="n">4</div><b>Review</b><p class="muted">Rate the work once it is done.</p></div></div></div></section>
+<section class="alt-bg"><div class="wrap"><h2>Why choose Workhive</h2><div class="grid">
+<div class="card"><h3>Admin-approved profiles</h3><p class="muted">Every professional is reviewed before going public.</p></div>
+<div class="card"><h3>Reviews from real jobs</h3><p class="muted">Only completed bookings can leave a review.</p></div>
+<div class="card"><h3>Call or WhatsApp directly</h3><p class="muted">No middlemen, no customer fees.</p></div></div></div></section>
+<section><div class="wrap"><div class="card" style="background:var(--navy);color:#fff"><h2>Are you a professional?</h2><p style="color:#c5cde0">Get customers near you. 7 days free, then ₹199 a month.</p><a class="btn" href="#join">Join as a professional</a></div></div></section>
+`}
+
+let F={q:"",city:"Gwalior",rating:0,exp:0,avail:false,price:0};
+function goSearch(q,c){F={q:q||"",city:c||"Gwalior",rating:0,exp:0,avail:false,price:0};location.hash="#search";nav()}
+function search(){
+const r=pubPros().filter(p=>(!F.q||(p.cat+" "+p.skills+" "+p.name).toLowerCase().includes(F.q.toLowerCase()))&&(!F.city||p.city===F.city)&&p.rating>=F.rating&&p.exp>=F.exp&&(!F.avail||p.avail)&&(!F.loc||((p.pin||"")+" "+p.area).toLowerCase().includes(F.loc.toLowerCase()))&&(!F.price||(p.price&&p.price<=F.price)));
+return `<section><div class="wrap"><h2>Find professionals</h2>
+<div class="filters"><input placeholder="Service or skill" value="${esc(F.q)}" oninput="F.q=this.value;upd()" aria-label="Service"><select onchange="F.city=this.value;upd()" aria-label="City"><option value="">All cities</option>${CITIES.map(c=>`<option ${F.city===c?"selected":""}>${c}`).join("")}</select>
+<select onchange="F.rating=+this.value;upd()" aria-label="Rating"><option value="0">Any rating</option><option value="4.5" ${F.rating==4.5?"selected":""}>4.5+</option><option value="4" ${F.rating==4?"selected":""}>4.0+</option></select>
+<select onchange="F.exp=+this.value;upd()" aria-label="Experience"><option value="0">Any experience</option><option value="5" ${F.exp==5?"selected":""}>5+ yrs</option><option value="10" ${F.exp==10?"selected":""}>10+ yrs</option></select>
+<select onchange="F.price=+this.value;upd()" aria-label="Price"><option value="0">Any price</option><option value="300" ${F.price==300?"selected":""}>Up to ₹300</option><option value="500" ${F.price==500?"selected":""}>Up to ₹500</option></select>
+<input placeholder="PIN code or area" value="${esc(F.loc||"")}" oninput="F.loc=this.value;upd()" aria-label="PIN code or area"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" style="width:auto" ${F.avail?"checked":""} onchange="F.avail=this.checked;upd()"> Available now</label><select aria-label="Sort" onchange="F.sort=this.value;upd()"><option value="">Sort: best match</option><option value="r" ${F.sort=="r"?"selected":""}>Top rated</option><option value="p" ${F.sort=="p"?"selected":""}>Lowest price</option><option value="e" ${F.sort=="e"?"selected":""}>Most experienced</option></select></div>
+<div id="res" class="grid">${resHtml(r)}</div></div></section>`}
+function upd(){const d=document.createElement("div");d.innerHTML=search();$("#res").innerHTML=d.querySelector("#res").innerHTML}
+
+function viewPro(id){
+const p=S.pros.find(x=>x.id===id);
+openM(`<div class="row"><div class="av">${esc(p.name[0])}</div><div><h3 style="margin:0">${esc(p.name)} ${p.verified?'<span class="badge">✓ Verified</span>':''}</h3><div class="muted">${esc(p.cat)} · ${esc(p.area)}, ${esc(p.city)}</div></div></div>
+<p>${esc(p.about)}</p><p class="muted">Skills: ${esc(p.skills)}<br>Experience: ${p.exp} years · Hours: ${esc(p.hours)}<br>Rating: <span class="stars">${stars(p.rating)}</span> ${p.rating} (${p.reviews} reviews)<br>${p.price?"Starting at ₹"+p.price:"Price on request"} · ${p.avail?"Available":"Currently busy"}</p>
+<div class="row"><a class="btn sm" href="tel:+91${p.phone}">Call</a><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/91${p.phone}">WhatsApp</a></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>Request a booking</h3>
+<form onsubmit="book(event,${p.id})" novalidate><label>Your name</label><input name="cn"><div class="err" data-e="cn"></div>
+<label>Mobile number</label><input name="cp" inputmode="numeric" maxlength="10"><div class="err" data-e="cp"></div>
+<label>Service address</label><textarea name="ad" rows="2"></textarea><div class="err" data-e="ad"></div><label>PIN code</label><input name="bp" inputmode="numeric" maxlength="6"><div class="err" data-e="bp"></div>
+<div class="two"><div><label>Date</label><input type="date" name="dt" min="${new Date().toISOString().slice(0,10)}"><div class="err" data-e="dt"></div></div><div><label>Time</label><input type="time" name="tm"><div class="err" data-e="tm"></div></div></div>
+<label>What needs doing?</label><input name="nt"><br><button class="btn" style="margin-top:14px">Send request</button></form>`)}
+function validate(f,rules){let ok=true;f.querySelectorAll(".err").forEach(e=>e.textContent="");for(const[k,fn]of Object.entries(rules)){const m=fn(f.elements[k].value.trim());if(m){ok=false;const e=f.querySelector(`[data-e=${k}]`);if(e)e.textContent=m}}return ok}
+const req=m=>v=>v?"":m,phone=v=>/^[6-9]\d{9}$/.test(v)?"":"Enter a valid 10-digit mobile number";
+function book(e,id){e.preventDefault();const f=e.target;
+if(!validate(f,{cn:req("Enter your name"),cp:phone,ad:req("Enter the service address"),bp:v=>/^\d{6}$/.test(v)?"":"Enter a 6-digit PIN code",dt:req("Pick a date"),tm:req("Pick a time")}))return;
+S.bookings.push({id:Date.now(),pro:id,cn:f.cn.value.trim(),cp:f.cp.value,ad:f.ad.value.trim(),bp:f.bp.value,dt:f.dt.value,tm:f.tm.value,nt:f.nt.value.trim(),st:"Pending",rev:null,created:Date.now()});
+save();closeM();toast("Request sent. Track it under My bookings.");location.hash="#bookings";nav()}
+
+function bookings(){
+const bs=S.bookings.slice().reverse();
+return `<section><div class="wrap"><h2>My bookings</h2>${bs.length?`<div class="grid">${bs.map(b=>{const p=S.pros.find(x=>x.id===b.pro)||{name:"Removed professional",cat:""};return `<div class="card"><b>${esc(p.name)}</b> <span class="badge ${b.st==="Pending"?"p":b.st==="Cancelled"?"r":b.st==="Accepted"?"b":""}">${b.st}</span><div class="muted">${esc(p.cat)} · ${esc(b.dt)} at ${esc(b.tm)}<br>${esc(b.ad)}</div>${tl(b)}
+<div class="row" style="margin-top:8px">${b.st==="Pending"||b.st==="Accepted"?`<button class="btn alt sm" onclick="setB(${b.id},'Cancelled')">Cancel request</button>`:""}${b.st==="Completed"&&!b.rev?`<button class="btn sm" onclick="rate(${b.id})">Leave a review</button>`:""}${b.rev?`<span class="stars">${stars(b.rev.s)}</span> <span class="muted">${esc(b.rev.t)}</span>`:""}</div></div>`}).join("")}</div>`:'<p class="muted">No bookings yet. <a href="#search">Find a professional</a> to send your first request.</p>'}
+${S.favs.length?`<h2 style="margin-top:36px">Saved professionals</h2><div class="grid">${S.favs.map(i=>S.pros.find(p=>p.id===i)).filter(Boolean).map(proCard).join("")}</div>`:""}</div></section>`}
+function setB(id,st){const bb=S.bookings.find(b=>b.id===id);bb.st=st;if(bb.uid)note(bb.uid,"Booking "+st.toLowerCase());const pu=S.users.find(x=>x.proId===bb.pro);if(st==="Cancelled"&&pu)note(pu.id,"A booking was cancelled");save();toast("Booking "+st.toLowerCase());nav()}
+function rate(id){openM(`<h3>Rate this service</h3><form onsubmit="saveRev(event,${id})"><label>Stars</label><select name="s"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Your review</label><textarea name="t" rows="3"></textarea><div class="err" data-e="t"></div><br><button class="btn">Submit review</button></form>`)}
+function saveRev(e,id){e.preventDefault();const f=e.target;if(!validate(f,{t:req("Write a short review")}))return;const b=S.bookings.find(x=>x.id===id);b.rev={s:+f.s.value,t:f.t.value.trim()};const p=S.pros.find(x=>x.id===b.pro);p.rating=+((p.rating*p.reviews+b.rev.s)/(p.reviews+1)).toFixed(1);p.reviews++;save();closeM();toast("Thanks for your review");nav()}
+
+function join(){
+return `<section><div class="wrap" style="max-width:640px"><h2>Join as a professional</h2><p class="muted">7 days free, then ₹199 a month. Your profile goes live after admin approval.</p>
+<form onsubmit="reg(event)" novalidate class="card"><label>Full name</label><input name="n"><div class="err" data-e="n"></div>
+<div class="two"><div><label>Mobile number</label><input name="p" inputmode="numeric" maxlength="10"><div class="err" data-e="p"></div></div><div><label>WhatsApp number</label><input name="w" inputmode="numeric" maxlength="10"><div class="err" data-e="w"></div></div></div>
+<label>Email (optional)</label><input name="em" type="email">
+<div class="two"><div><label>Profession</label><select name="c">${CATS.map(c=>`<option>${c[0]}`).join("")}</select></div><div><label>Experience (years)</label><input name="x" type="number" min="0" max="60"><div class="err" data-e="x"></div></div></div>
+<div class="two"><div><label>City</label><select name="ct">${ACTIVE.map(c=>`<option>${c}`).join("")}</select></div><div><label>Local area</label><input name="a"><div class="err" data-e="a"></div></div></div><label>PIN code</label><input name="pin" inputmode="numeric" maxlength="6"><div class="err" data-e="pin"></div>
+<label>Service description</label><textarea name="d" rows="3"></textarea><div class="err" data-e="d"></div>
+<label>Skills (comma separated)</label><input name="s"><div class="err" data-e="s"></div>
+<div class="two"><div><label>Starting price ₹ (optional)</label><input name="pr" type="number" min="0"></div><div><label>Working hours</label><input name="h" placeholder="9am–6pm"><div class="err" data-e="h"></div></div></div>
+<p class="muted">Profile photo, portfolio images and ID documents are uploaded after sign-up once file storage is connected. Documents are never shown publicly.</p>
+<div class="card" style="margin:12px 0"><b>Serviceman plan: 7-day free trial, then ₹199 a month</b><p class="muted" style="margin:6px 0 0">Includes your profile in active cities, service requests, booking management, ratings and reviews, availability settings, notifications and service-area management. Workhive does not guarantee customers, bookings or income. Customers pay nothing.</p></div><button class="btn">Submit for approval</button></form></div></section>`}
+function reg(e){e.preventDefault();const f=e.target;
+if(!validate(f,{n:req("Enter your full name"),p:phone,w:phone,x:req("Enter years of experience"),a:req("Enter your local area"),d:req("Describe your service"),s:req("List at least one skill"),h:req("Enter working hours"),pin:v=>/^\d{6}$/.test(v)?"":"Enter a 6-digit PIN code"}))return;
+const id=Date.now();S.pros.push({id,name:f.n.value.trim(),cat:f.c.value,exp:+f.x.value,city:f.ct.value,area:f.a.value.trim(),pin:f.pin.value,price:+f.pr.value||0,rating:0,reviews:0,avail:true,verified:false,status:"pending",phone:f.w.value,skills:f.s.value.trim(),about:f.d.value.trim(),hours:f.h.value.trim(),trialStart:Date.now(),subEnd:null,subStatus:"pending"});
+S.me=id;save();toast("Submitted. We will review your profile.");location.hash="#dash";nav()}
+
+function dash(){
+const p=S.pros.find(x=>x.id===(S.me||1));
+const mine=S.bookings.filter(b=>b.pro===p.id).reverse();
+const trialEnd=p.trialStart+7*day;
+const sub={trial:"Free trial",active:"Active",expired:"Expired",pending:"Pending approval",suspended:"Suspended"}[p.subStatus];
+const fields=[p.about,p.skills,p.hours,p.price,p.phone,p.verified];const pct=Math.round(fields.filter(Boolean).length/fields.length*100);
+return `<section><div class="wrap"><h2>Professional dashboard</h2>
+<p class="muted">Signed in as <b>${esc(p.name)}</b> (demo). Profile: <span class="badge ${p.status==="approved"?"":"p"}">${p.status==="approved"?"Visible to customers":"Not public yet"}</span> · Completeness ${pct}%</p>
+<div class="stats"><div class="card stat"><b>${mine.length}</b><span class="muted">Requests</span></div><div class="card stat"><b>${mine.filter(b=>b.st==="Completed").length}</b><span class="muted">Completed</span></div><div class="card stat"><b>${p.rating||"–"}</b><span class="muted">Rating (${p.reviews})</span></div></div>
+<div class="card" style="margin-bottom:20px"><h3>Subscription: ${sub}</h3><p class="muted">Trial started ${fmt(p.trialStart)} · Trial ends ${fmt(trialEnd)}${p.subStatus==="trial"?" · "+Math.max(0,Math.ceil((trialEnd-Date.now())/day))+" days left":""}<br>Subscription ends ${fmt(p.subEnd)}</p>
+${p.subStatus==="expired"?'<p class="err">Your profile is hidden from search until you renew.</p>':""}
+<button class="btn" onclick="renew()">Renew for ₹199 a month</button></div>
+<div class="card" style="margin-bottom:20px"><h3>Availability</h3><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" ${p.avail?"checked":""} onchange="S.pros.find(x=>x.id===${p.id}).avail=this.checked;save();toast('Availability updated')"> I am available for new work</label></div>
+<h3>Service requests</h3>${mine.length?`<div class="scroll"><table><tr><th>Customer</th><th>When</th><th>Address</th><th>Status</th><th></th></tr>${mine.map(b=>`<tr><td>${esc(b.cn)}${b.st==="Accepted"||b.st==="Completed"?`<div class="muted">${esc(b.cp)}</div>`:""}</td><td>${esc(b.dt)} ${esc(b.tm)}</td><td>${esc(b.ad)}</td><td>${b.st}</td><td>${b.st==="Pending"?`<button class="btn ok sm" onclick="setB(${b.id},'Accepted')">Accept</button> <button class="btn bad sm" onclick="setB(${b.id},'Rejected')">Reject</button>`:b.st==="Accepted"?`<button class="btn sm" onclick="setB(${b.id},'In Progress')">Start job</button>`:b.st==="In Progress"?`<button class="btn sm" onclick="setB(${b.id},'Completed')">Mark completed</button>`:""}</td></tr>`).join("")}</table></div>`:'<p class="muted">No requests yet. Send one from the Find pros page to see the flow.</p>'}
+</div></section>`}
+function renew(){openM(`<h3>Renew subscription</h3><p>Online payment needs a connected payment gateway (UPI or card). Until it is set up, renewals are confirmed by the Workhive admin after a verified transaction. Payment is never marked paid from this page.</p><button class="btn" onclick="closeM()">Got it</button>`)}
+
+
+S.users=S.users||[];S.pay=S.pay||[];let ROLE="customer",tries=0;
+async function hp(pw,salt){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const me=()=>S.users.find(u=>u.id===S.user);
+const gate=r=>`<section><div class="wrap"><h2>Please log in</h2><p class="muted">This page is for ${r} accounts. <a href="#login">Log in</a> or <a href="#register">create an account</a>.</p></div></section>`;
+function acct(){const u=me();$("#acct").innerHTML=u?`<a href="${u.role==="customer"?"#bookings":"#dash"}">Dashboard</a><a href="#alerts">Alerts${nn(u)}</a><a href="#support">Support</a><button onclick="logout()">Log out</button>`:'<a href="#login">Login</a><a href="#register">Register</a>'}
+function logout(){S.user=null;save();toast("Logged out");location.hash="#home";nav()}
+function login(){return `<section><div class="wrap" style="max-width:440px"><h2>Log in</h2><form class="card" onsubmit="doLogin(event)" novalidate><label>Mobile number or email</label><input name="i"><div class="err" data-e="i"></div><label>Password</label><input name="pw" type="password"><div class="err" data-e="pw"></div><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" style="width:auto" checked> Remember me</label><button class="btn" style="margin-top:12px">Log in</button><p class="muted">Forgot password? Reset by OTP arrives with the backend. New here? <a href="#register">Register</a></p></form></div></section>`}
+async function doLogin(e){e.preventDefault();const f=e.target;if(!validate(f,{i:req("Enter mobile or email"),pw:req("Enter your password")}))return;
+if(tries>=5){toast("Too many attempts. Reload and try again later.");return}
+const i=f.i.value.trim().toLowerCase(),u=S.users.find(x=>x.phone===i||(x.email&&x.email.toLowerCase()===i));
+if(!u||await hp(f.pw.value,u.salt)!==u.hash){tries++;f.querySelector('[data-e=pw]').textContent="Mobile/email or password is wrong";return}
+S.user=u.id;save();location.hash=u.role==="customer"?"#bookings":"#dash";nav()}
+function register(){return `<section><div class="wrap" style="max-width:520px"><h2>Create your account</h2><div class="row" style="margin-bottom:10px"><button class="btn sm ${ROLE==="customer"?"":"alt"}" onclick="ROLE='customer';nav(1)">Customer</button><button class="btn sm ${ROLE==="serviceman"?"":"alt"}" onclick="ROLE='serviceman';nav(1)">Serviceman</button></div>
+<form class="card" onsubmit="doReg(event)" novalidate><label>Full name</label><input name="n"><div class="err" data-e="n"></div><label>Mobile number</label><input name="p" inputmode="numeric" maxlength="10"><div class="err" data-e="p"></div><label>Email ${ROLE==="customer"?"(optional)":""}</label><input name="em" type="email"><div class="err" data-e="em"></div>
+<div class="two"><div><label>Password</label><input name="pw" type="password"><div class="err" data-e="pw"></div></div><div><label>Confirm password</label><input name="pc" type="password"><div class="err" data-e="pc"></div></div></div>
+<label>City</label><select name="ct">${CITIES.map(c=>`<option>${c}`).join("")}</select><label>Address</label><input name="a"><div class="err" data-e="a"></div>${ROLE==="serviceman"?'<p class="muted">Servicemen get a 7-day free trial, then ₹199 a month. Customers pay nothing.</p>':""}<button class="btn" style="margin-top:14px">Register as ${ROLE}</button></form><p class="muted">Already registered? <a href="#login">Log in</a></p></div></section>`}
+async function doReg(e){e.preventDefault();const f=e.target;
+if(!validate(f,{n:req("Enter your full name"),p:phone,em:v=>ROLE==="serviceman"&&!/^\S+@\S+\.\S+$/.test(v)?"Enter a valid email":"",pw:v=>v.length<8?"Use at least 8 characters":"",pc:v=>v!==f.pw.value?"Passwords do not match":"",a:req("Enter your address")}))return;
+if(S.users.some(u=>u.phone===f.p.value)){f.querySelector('[data-e=p]').textContent="This number is already registered";return}
+const salt=crypto.getRandomValues(new Uint32Array(4)).join("-"),id=Date.now();
+S.users.push({id,name:f.n.value.trim(),phone:f.p.value,email:f.em.value.trim(),city:f.ct.value,address:f.a.value.trim(),role:ROLE,salt,hash:await hp(f.pw.value,salt)});
+S.user=id;save();toast("Account created");location.hash=ROLE==="customer"?"#search":"#join";nav()}
+const _j=join;join=function(){const u=me();if(!u||u.role!=="serviceman")return gate("serviceman");if(u.proId)return `<section><div class="wrap"><h2>Profile submitted</h2><p class="muted">Your profile is waiting for admin approval. <a href="#dash">Open your dashboard</a></p></div></section>`;return _j()};
+const _r=reg;reg=function(e){const b=S.me;_r(e);if(S.me!==b){me().proId=S.me;save();nav()}};
+const _d=dash;dash=function(){const u=me();if(!u||u.role!=="serviceman")return gate("serviceman");if(!u.proId)return `<section><div class="wrap"><h2>Finish your profile</h2><p class="muted"><a href="#join">Add your service details</a> to submit for approval.</p></div></section>`;S.me=u.proId;return _d()};
+const _b=bookings;bookings=function(){const u=me();if(!u||u.role!=="customer")return gate("customer");const all=S.bookings;S.bookings=all.filter(b=>b.uid===u.id);const h=_b();S.bookings=all;return h};
+const _bk=book;book=function(e,id){const u=me();if(!u||u.role!=="customer"){e.preventDefault();closeM();toast("Log in as a customer to book");location.hash="#login";return}const n=S.bookings.length;_bk(e,id);if(S.bookings.length>n){S.bookings[S.bookings.length-1].uid=u.id;note(u.id,"Booking request submitted");const su=S.users.find(x=>x.proId===id);su&&note(su.id,"New booking request");save();nav()}};
+function renew(){const u=me(),p=u&&S.pros.find(x=>x.id===u.proId);const hist=S.pay.filter(x=>p&&x.pro===p.id);
+openM(`<h3>Renew subscription: ₹199</h3><p>Pay ₹199 by UPI to:</p><div class="row"><b style="font-size:1.2rem">7697669949@upi</b><button class="btn alt sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('7697669949@upi');toast('UPI ID copied')">Copy UPI ID</button></div><p class="muted">After paying, enter the reference number from your UPI app. Your plan is activated only after the payment is verified. Entering a reference does not activate it.</p><form onsubmit="payRef(event)" novalidate><label>Payment reference number</label><input name="r"><div class="err" data-e="r"></div><button class="btn" style="margin-top:12px">Submit for verification</button></form>${hist.length?`<h3 style="margin-top:16px">Payment history</h3>${hist.map(x=>`<div class="muted">${fmt(x.at)} · ₹${x.amt} · ${esc(x.ref)} · ${x.status}</div>`).join("")}`:""}`)}
+function payRef(e){e.preventDefault();const f=e.target,u=me(),p=u&&S.pros.find(x=>x.id===u.proId);if(!p){toast("Complete your profile first");return}
+if(!validate(f,{r:v=>/^[A-Za-z0-9]{8,24}$/.test(v)?"":"Enter the 8 to 24 character reference from your UPI app"}))return;
+S.pay.push({pro:p.id,ref:f.r.value.trim(),amt:199,at:Date.now(),status:"Pending verification"});save();closeM();toast("Submitted. We will verify your payment.")}
+S.notes=S.notes||[];S.comp=S.comp||[];
+function note(uid,t){S.notes.push({uid,t,at:Date.now(),read:false})}
+const nn=u=>{const n=S.notes.filter(x=>x.uid===u.id&&!x.read).length;return n?` (${n})`:""};
+function tl(b){if(b.st==="Rejected"||b.st==="Cancelled")return `<div class="err">${b.st}</div>`;const i={Pending:0,Accepted:1,"In Progress":2,Completed:3}[b.st];return `<div class="muted" style="margin:6px 0">${["Request submitted","Accepted","Work started","Completed"].map((s,k)=>(k<=i?"✓ ":"○ ")+s).join(" → ")}</div>`}
+function resHtml(r){if(r.length){r=r.slice();const k=F.sort;if(k==="r")r.sort((a,b)=>b.rating-a.rating);else if(k==="p")r.sort((a,b)=>(a.price||1e9)-(b.price||1e9));else if(k==="e")r.sort((a,b)=>b.exp-a.exp);return r.map(proCard).join("")}const m=t=>`<p class="muted" style="grid-column:1/-1">${t}</p>`;
+if(F.city&&CFG.cities[F.city]!=="Active")return m("Workhive is coming soon to this city.");
+if(!pubPros().some(p=>!F.city||p.city===F.city))return m('No professionals available in this area yet. Be the first service provider to join Workhive. <a href="#join">Join as a professional</a>');
+return m("No professionals match. Try removing a filter.")}
+function alerts(){const u=me();if(!u)return gate("customer or serviceman");const mine=S.notes.filter(x=>x.uid===u.id).reverse();S.notes.forEach(x=>{if(x.uid===u.id)x.read=true});save();
+return `<section><div class="wrap" style="max-width:600px"><h2>Notifications</h2>${mine.length?mine.map(x=>`<div class="card" style="margin-bottom:8px"><b>${esc(x.t)}</b><div class="muted">${fmt(x.at)}</div></div>`).join(""):'<p class="muted">No notifications yet.</p>'}</div></section>`}
+function support(){const u=me();if(!u)return gate("customer or serviceman");const mine=S.comp.filter(c=>c.uid===u.id).reverse();
+return `<section><div class="wrap" style="max-width:600px"><h2>Support and complaints</h2><form class="card" onsubmit="doSupport(event)" novalidate><label>Type</label><select name="t"><option>Contact support</option><option>Submit complaint</option><option>Report serviceman</option><option>Report customer</option></select><label>Details</label><textarea name="m" rows="4"></textarea><div class="err" data-e="m"></div><button class="btn" style="margin-top:12px">Send</button></form><h3 style="margin-top:24px">Your requests</h3>${mine.length?mine.map(c=>`<div class="card" style="margin-bottom:8px"><b>${esc(c.t)}</b> <span class="badge p">${c.status}</span><div class="muted">${fmt(c.at)}<br>${esc(c.m)}</div></div>`).join(""):'<p class="muted">No requests yet.</p>'}</div></section>`}
+function doSupport(e){e.preventDefault();const f=e.target,u=me();if(!validate(f,{m:v=>v.length<10?"Write at least 10 characters":""}))return;S.comp.push({uid:u.id,t:f.t.value,m:f.m.value.trim(),at:Date.now(),status:"Open"});save();toast("Sent. Status: Open");nav()}
+function policy(){return `<section><div class="wrap" style="max-width:680px"><h2>Subscription, payment and cancellation</h2>
+<h3>Serviceman subscription</h3><p>New servicemen get a 7-day free trial, then pay ₹199 a month. Customers are never charged. If a subscription expires, the profile is hidden from search, but the account, reviews and booking history are kept. The serviceman can still log in and renew. Workhive does not guarantee customers, bookings or income.</p>
+<h3>Payment</h3><p>Pay by UPI to 7697669949@upi and submit the reference number. A payment is Pending Verification until it is checked, and only then does the plan activate. Submitting a reference never activates a plan by itself.</p>
+<h3>Booking cancellation</h3><p>Customers can cancel a booking while it is Pending or Accepted, before work starts.</p></div></section>`}
+function nav(keep){
+const h=(location.hash||"#home").slice(1);
+sweep();const v={home,search,bookings,join,dash,login,register,alerts,support,policy,...EXTRA}[h]||home;
+app.innerHTML=v();acct();document.title=TT[h]?TT[h]+" | Workhive":ORIGT;
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+const T=S.lang==="hi"?HI:EN;document.querySelectorAll("[data-t]").forEach(a=>a.textContent=T[a.dataset.t]);
+$("#lang").textContent=S.lang==="hi"?"EN":"हिं";
+document.documentElement.lang=S.lang;
+if(!keep)window.scrollTo(0,0);
+}
+/* ---- v3 additions ---- */
+const CONTACT={phone:"7697669949",hours:"Mon–Sat, 9am–7pm"},ADMIN_PHONE="7697669949",ORIGT=document.title;
+const TT={about:"About Us",contact:"Contact",privacy:"Privacy Policy",terms:"Terms & Conditions",faq:"FAQs",admin:"Admin",search:"Find Professionals in Gwalior",join:"Become a Service Provider"};
+const isAdmin=u=>!!u&&u.phone===ADMIN_PHONE;
+function sweep(){const t=Date.now();S.pros.forEach(p=>{if(p.status==="approved"&&p.subStatus==="trial"&&!p.subEnd&&t>p.trialStart+7*day)p.subStatus="expired";if(p.subStatus==="active"&&p.subEnd&&t>p.subEnd)p.subStatus="expired"})}
+const pg=(t,b)=>`<section><div class="wrap" style="max-width:720px"><h2>${t}</h2>${b}</div></section>`;
+function about(){return pg("About Workhive","<p>Workhive helps people in Madhya Pradesh find trusted local professionals such as electricians, plumbers, carpenters and mechanics. We are live in Gwalior and opening more cities soon.</p><p>Customers use Workhive for free. Professionals create a profile, get requests from nearby customers and keep 100% of what they earn. Every profile is reviewed by our team before it goes public.</p>")}
+function contact(){return pg("Contact us",`<p>Questions, complaints or help with a booking? Reach us here (${CONTACT.hours}).</p><div class="row" style="margin:12px 0"><a class="btn" href="tel:+91${CONTACT.phone}">Call ${CONTACT.phone}</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/91${CONTACT.phone}">WhatsApp us</a></div><p class="muted">Logged-in users can also send a message from the <a href="#support">Support</a> page.</p>`)}
+function privacy(){return pg("Privacy Policy","<p>We collect only what is needed to run Workhive: your name, mobile number, address and booking details. A professional's phone number is shown to customers only as part of the public profile; a customer's number is shown to a professional only after the booking is accepted.</p><p>We do not sell your data. ID documents (if requested) are never shown publicly. You can ask us to delete your account and data by contacting us.</p><p class=\"muted\">This is a simple summary. Please have it reviewed by a legal advisor before launch.</p>")}
+function terms(){return pg("Terms & Conditions","<p>Workhive is a platform that connects customers and independent professionals. Workhive is not the employer of any professional and does not guarantee the quality, price, timing or outcome of any work.</p><p>Professionals must give true information and may be suspended for misconduct. Customers must give correct addresses and treat professionals respectfully. Subscription and cancellation rules are on the <a href=\"#policy\">Subscription &amp; Payment Policy</a> page.</p><p class=\"muted\">Please have these terms reviewed by a legal advisor before launch.</p>")}
+function faq(){const q=[["Is Workhive free for customers?","Yes. Customers never pay Workhive anything."],["How do I book a professional?","Create a customer account, search a service, open a profile and send a booking request. The professional accepts or rejects it."],["How do I join as a professional?","Register as a Serviceman, fill your service details and submit. After admin approval you get a 7-day free trial, then ₹199 a month."],["Which cities are live?","Gwalior right now. Other Madhya Pradesh cities are coming soon."],["How are payments verified?","Pay by UPI and submit the reference number. The plan activates only after our team verifies the payment."]];return pg("FAQs",q.map(x=>`<div class="card" style="margin-bottom:8px"><h3>${x[0]}</h3><p class="muted" style="margin:0">${x[1]}</p></div>`).join(""))}
+function admin(){const u=me();if(!isAdmin(u))return gate("admin");
+const nm=id=>(S.pros.find(p=>p.id===id)||{name:"?"}).name,pend=S.pros.filter(p=>p.status==="pending"),ps=S.pay.filter(x=>x.status==="Pending verification"),cs=S.comp.filter(c=>c.status==="Open");
+const st=(a,b)=>`<div class="card stat"><b>${a}</b><span class="muted">${b}</span></div>`;
+return `<section><div class="wrap"><h2>Admin panel</h2><p class="muted">Shows data stored in this browser only. Shared data across users needs the backend (next step).</p>
+<div class="stats">${st(S.users.length,"Users")}${st(S.pros.filter(live).length,"Live professionals")}${st(pend.length,"Awaiting approval")}${st(ps.length,"Payments to verify")}${st(cs.length,"Open complaints")}</div>
+<h3>Professionals</h3>${S.pros.length?`<div class="scroll"><table><tr><th>Name</th><th>Service</th><th>Status</th><th></th></tr>${S.pros.map(p=>`<tr><td>${esc(p.name)}<div class="muted">${esc(p.phone)}</div></td><td>${esc(p.cat)}, ${esc(p.city)}</td><td>${p.status}${p.verified?" · Verified":""} · ${p.subStatus}</td><td>${p.status!=="approved"?`<button class="btn ok sm" onclick="adm('ap',${p.id})">Approve</button> `:`<button class="btn alt sm" onclick="adm('vf',${p.id})">${p.verified?"Unverify":"Verify"}</button> <button class="btn bad sm" onclick="adm('su',${p.id})">Suspend</button> `}${p.status==="pending"?`<button class="btn bad sm" onclick="adm('rj',${p.id})">Reject</button>`:""}</td></tr>`).join("")}</table></div>`:'<p class="muted">No professionals yet.</p>'}
+<h3 style="margin-top:26px">Payments</h3>${S.pay.length?`<div class="scroll"><table><tr><th>Professional</th><th>Reference</th><th>Status</th><th></th></tr>${S.pay.map((x,i)=>`<tr><td>${esc(nm(x.pro))}</td><td>${esc(x.ref)}<div class="muted">${fmt(x.at)} · ₹${x.amt}</div></td><td>${x.status}</td><td>${x.status==="Pending verification"?`<button class="btn ok sm" onclick="adm('pv',${i})">Verified, activate 30 days</button> <button class="btn bad sm" onclick="adm('pr',${i})">Reject</button>`:""}</td></tr>`).join("")}</table></div>`:'<p class="muted">No payments yet.</p>'}
+<h3 style="margin-top:26px">Complaints and support</h3>${S.comp.length?S.comp.map((c,i)=>{const w=S.users.find(x=>x.id===c.uid)||{name:"?",phone:""};return `<div class="card" style="margin-bottom:8px"><b>${esc(c.t)}</b> <span class="badge p">${c.status}</span><div class="muted">${esc(w.name)} ${esc(w.phone)} · ${fmt(c.at)}<br>${esc(c.m)}</div>${c.status==="Open"?`<button class="btn sm" style="margin-top:8px" onclick="adm('cr',${i})">Mark resolved</button>`:""}</div>`}).join(""):'<p class="muted">Nothing here.</p>'}
+<h3 style="margin-top:26px">Backup</h3><button class="btn alt" onclick="exportData()">Download data backup (JSON)</button></div></section>`}
+function adm(a,i){if(!isAdmin(me()))return;const pu=id=>S.users.find(x=>x.proId===id);
+if(["ap","rj","vf","su"].includes(a)){const p=S.pros.find(x=>x.id===i),w=pu(i);
+if(a==="ap"){p.status="approved";p.subStatus="trial";p.trialStart=Date.now();w&&note(w.id,"Your profile is approved. Your 7-day free trial has started.")}
+if(a==="rj"){p.status="rejected";w&&note(w.id,"Your profile was not approved. Please contact support.")}
+if(a==="vf"){p.verified=!p.verified}
+if(a==="su"){p.subStatus="suspended";w&&note(w.id,"Your profile was suspended. Please contact support.")}}
+if(a==="pv"||a==="pr"){const x=S.pay[i],p=S.pros.find(q=>q.id===x.pro),w=pu(x.pro);
+if(a==="pv"){x.status="Verified";p.subStatus="active";p.subEnd=Math.max(Date.now(),p.subEnd||0)+30*day;w&&note(w.id,"Payment verified. Your plan is active.")}else{x.status="Rejected";w&&note(w.id,"Payment could not be verified. Please contact support.")}}
+if(a==="cr"){const c=S.comp[i];c.status="Resolved";note(c.uid,"Your support request was marked resolved")}
+save();toast("Done");nav(1)}
+function exportData(){const c=JSON.parse(JSON.stringify(S));(c.users||[]).forEach(u=>{delete u.hash;delete u.salt});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:"application/json"}));a.download="workhive-backup-"+new Date().toISOString().slice(0,10)+".json";a.click()}
+const EXTRA={about,contact,privacy,terms,faq,admin};
+const _a=acct;acct=function(){_a();if(isAdmin(me()))$("#acct").insertAdjacentHTML("beforeend",'<a href="#admin">Admin</a>')};
+const _vp=viewPro;viewPro=function(id){_vp(id);const p=S.pros.find(x=>x.id===id);$("#mbody").insertAdjacentHTML("beforeend",'<div class="row" style="margin-top:14px"><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(p.name+" ("+p.cat+", "+p.city+") on Workhive: "+location.href.split("#")[0])+'">Share on WhatsApp</a></div>')};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+window.addEventListener("hashchange",()=>nav());
+nav();
+</script>
+</body>
+</html>
